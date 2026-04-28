@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cd \"C:\\\\Users\\\\himan\\\\projects\\\\ClaudeCode\\\\playground\\\\expense-tracker-starter\" && npm install)",
+      "Bash(cd \"C:\\\\Users\\\\himan\\\\projects\\\\ClaudeCode\\\\playground\\\\expense-tracker-starter\" && npm run dev)",
+      "Bash(npm install *)",
+      "Bash(npm run *)",
+      "Bash(git *)"
+    ]
+  }
+}
