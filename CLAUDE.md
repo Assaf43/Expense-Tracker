@@ -20,18 +20,23 @@ There is no test runner configured.
 
 ## Architecture
 
-This is a single-file React 19 + Vite 7 app. All logic lives in `src/App.jsx` — there are no separate components, hooks, or utility files.
+React 19 + Vite 7 app split across four components in `src/`:
+
+| File | Responsibility |
+|---|---|
+| `App.jsx` | Owns `transactions` state; passes data and callbacks down |
+| `Summary.jsx` | Computes and displays totalIncome, totalExpenses, balance |
+| `TransactionForm.jsx` | Owns form field state; calls `onAdd(transaction)` on submit |
+| `TransactionList.jsx` | Owns filter state; renders filtered transaction table |
+
+**Data flow:** `transactions` array lives in `App` and flows down as props. `TransactionForm` builds the new transaction object and calls `onAdd`; `App` appends it to state. `Summary` and `TransactionList` each derive what they need locally from the `transactions` prop.
+
+**State ownership:**
+- `App` — `transactions: { id, description, amount, type, category, date }[]`
+- `TransactionForm` — `description`, `amount`, `type`, `category`
+- `TransactionList` — `filterType`, `filterCategory`
 
 **Known intentional issues (part of the course):**
-- **Bug:** `amount` is stored as a string in state, so `totalIncome` and `totalExpenses` use string concatenation instead of numeric addition (the `reduce` sums are wrong).
 - **UI:** Minimal styling only; layout and visual design are meant to be improved.
-- **Code quality:** Everything is in one monolithic component with no separation of concerns.
-
-**State in `App`:**
-- `transactions` — array of `{ id, description, amount, type, category, date }`
-- Form fields: `description`, `amount`, `type`, `category`
-- Filter fields: `filterType`, `filterCategory`
-
-**Data flow:** All state and derived values (totals, filtered list) are computed inline inside the single `App` component on every render. No context, reducers, or external state management.
 
 **Seed data note:** Transaction #4 ("Freelance Work") is seeded as `type: "expense"` but has `category: "salary"` — this appears to be a data bug in the hardcoded initial state.
